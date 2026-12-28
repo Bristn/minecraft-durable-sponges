@@ -15,9 +15,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
 
 @Mixin(FlowingFluid.class)
 abstract class FlowingFluidMixin extends Fluid {
+    protected FlowingFluidMixin(Properties properties) {
+        super(properties);
+    }
+
     /**
      * Before spreading, check if there is a nearby sponge with remaining absorption
      * time. If there is one, prevent spreading
@@ -34,6 +39,10 @@ abstract class FlowingFluidMixin extends Fluid {
             final Direction direction, final FluidState target, CallbackInfo callback) {
 
         if (level.isClientSide()) {
+            return;
+        }
+
+        if (target.is(Fluids.WATER) != true) {
             return;
         }
 

@@ -38,7 +38,7 @@ public class BucketItemMixin {
 
         var bucket = (BucketItem) (Object) this;
         var fluid = bucket.getContent();
-        if (fluid.isSame(Fluids.WATER) == false) {
+        if (fluid.defaultFluidState().is(Fluids.WATER) == false) {
             return;
         }
 

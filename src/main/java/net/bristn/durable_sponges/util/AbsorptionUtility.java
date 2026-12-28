@@ -199,7 +199,7 @@ public class AbsorptionUtility {
         var block = level.getBlockState(pos);
         var fluid = level.getFluidState(pos);
 
-        if (fluid.is(Fluids.WATER) || fluid.is(Fluids.FLOWING_WATER)) {
+        if (fluid.is(Fluids.WATER)) {
             return true;
         }
 
